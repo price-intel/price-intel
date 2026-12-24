@@ -1,58 +1,38 @@
 # price-intel
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-a855f7.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-active-brightgreen.svg)]()
-[![Website](https://img.shields.io/badge/website-price--intel.github.io-a855f7)](https://price-intel.github.io)
-[![SYL Ecosystem](https://img.shields.io/badge/built%20with-SYL-7c3aed)](https://github.com/mustafa-soylu-full-stack-developer/syl)
+> **B2B competitive pricing intelligence — real-time price monitoring, market benchmarking, margin optimization.**
 
-> **PRICE INTEL** engineers real-time competitor monitoring, dynamic pricing algorithms, and market analytics for e-commerce brands.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-brightgreen)]()
+[![Website](https://img.shields.io/badge/Website-Live-blue)](https://price-intel.github.io/price-intel/)
+
+**[Website](https://price-intel.github.io/price-intel/)** · **[Pricing Engine](https://price-intel.github.io/pricing-engine/)** · **[Main Site](https://price-intel.github.io)**
 
 ---
 
-## Overview
+## About price-intel
 
-Price Intel is an open-source, serverless-first platform for e-commerce pricing intelligence. In a global e-commerce market projected at **$6.3 trillion in 2024** (Statista), pricing accuracy is a primary competitive lever. Price Intel provides the infrastructure to monitor, analyze, and act on competitor pricing data at scale.
+price-intel delivers real-time competitive pricing intelligence for B2B markets — monitoring competitor prices, benchmarking market positions and generating margin optimization recommendations.
 
 ## Key Capabilities
 
-| Capability | Description |
+| Feature | Description |
 |---|---|
-| Competitor Price Crawling | 500K+ SKUs, 15-minute update cycles |
-| Dynamic Repricing | Rule-based + ML algorithms |
-| Demand Forecasting | Elasticity modeling, seasonality |
-| Margin Protection | Floor pricing, guardrails |
-| Market Analytics | Benchmarks, anomalies, share-of-search |
-| API-First | REST + webhook integrations |
+| **Price Monitoring** | Track 10,000+ SKUs across competitors in real-time |
+| **Market Benchmarking** | Position analysis against 50+ market data sources |
+| **Margin Optimization** | AI-powered recommendations to maximize margins |
+| **Trend Detection** | Early warning system for price shifts and market moves |
+| **API-first** | REST API for ERP and pricing system integration |
 
-## Why Price Intel?
+## Market Context
 
-- **23% average revenue lift** from dynamic repricing (McKinsey Retail Report)
-- **15-minute update cycle** — fastest in class for open-source solutions
-- **500K+ SKUs** monitored simultaneously without infrastructure overhead
-- Serverless architecture — zero server management, infinite scale
+> Dynamic pricing software market projected at **$6.1B** by 2028, 19.4% CAGR. — *MarketsandMarkets*
 
-## Technology Stack
+## Built with SYL Ecosystem
 
-- Serverless functions (edge-deployable)
-- Built on the **SYL Ecosystem** (syl, sylgor, syloz, sylambar)
-- REST API + webhook delivery
-- SQLite for local dev, PostgreSQL/Supabase for production
+- [syl](https://github.com/mustafa-soylu-full-stack-developer/syl) — Core framework
+- [sylgor](https://github.com/mustafa-soylu-full-stack-developer/sylgor) — Governance & rules engine
 
-## SYL Ecosystem
+## Contact
 
-This project is built on the [SYL Ecosystem](https://github.com/mustafa-soylu-full-stack-developer/syl) by Mustafa Soylu:
-
-- [`syl`](https://github.com/mustafa-soylu-full-stack-developer/syl) — Core runtime
-- [`sylgor`](https://github.com/mustafa-soylu-full-stack-developer/sylgor) — Security & auth layer
-- [`syloz`](https://github.com/mustafa-soylu-full-stack-developer/syloz) — Task queue & scheduler
-- [`sylambar`](https://github.com/mustafa-soylu-full-stack-developer/sylambar) — Storage abstraction
-
-## Contributing & Contact
-
-Contributions welcome. For questions, suggestions, or collaboration:
-
-**[Send a message via GitHub Issues](https://github.com/price-intel/price-intel/issues)**
-
-## License
-
-MIT License — free to use, fork, and build upon.
+[Open a GitHub Issue](https://github.com/price-intel/price-intel/issues)
