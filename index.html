@@ -1,22 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Price Intel — Core Repository</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>price-intel | B2B Competitive Pricing Intelligence</title><meta name="description" content="Real-time B2B competitive pricing intelligence. Price monitoring, market benchmarking, margin optimization.">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#0a0014;color:#e2d9f3;font-family:system-ui,sans-serif;padding:3rem 2rem;max-width:900px;margin:0 auto}
-  h1{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
-  p{color:#9d8ec4;line-height:1.7;margin-bottom:2rem}
-  .back{display:inline-block;color:#a855f7;text-decoration:none;font-size:0.9rem;margin-bottom:2rem}
-  a.cta{display:inline-block;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;padding:0.8rem 2rem;border-radius:8px;text-decoration:none;font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#059669;--a:#34D399;--bg:#030F09;--s1:#041A0E;--s2:#062014;
+      --txt:#D1FAE5;--mu:#6B9E84;--bd:#0E3D23;--rad:10px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+     background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.65}
+nav{position:sticky;top:0;z-index:100;height:52px;background:rgba(3,15,9,.96);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);
+    display:flex;align-items:center;justify-content:space-between;padding:0 2rem;gap:1rem}
+.logo{font-size:1rem;font-weight:700;color:var(--a);text-decoration:none}
+.logo span{color:var(--p)}
+.nl a{color:var(--mu);text-decoration:none;padding:.35rem .7rem;border-radius:6px;font-size:.8rem;transition:all .15s}
+.nl a:hover{color:var(--a);background:rgba(52,211,153,.08)}
+.hero{min-height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;
+      padding:3rem 2rem;text-align:center;
+      background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(5,150,105,.12),transparent),var(--bg);
+      position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 50px,rgba(5,150,105,.03) 50px,rgba(5,150,105,.03) 51px),
+             repeating-linear-gradient(90deg,transparent,transparent 50px,rgba(52,211,153,.02) 50px,rgba(52,211,153,.02) 51px)}
+.hero-c{position:relative;z-index:1;max-width:700px}
+.htag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(5,150,105,.12);
+      border:1px solid rgba(5,150,105,.35);border-radius:20px;padding:.22rem .9rem;
+      font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--a);margin-bottom:1.3rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:.9rem;letter-spacing:-.5px}
+h1 em{color:var(--a);font-style:normal}
+.hdesc{color:var(--mu);font-size:.95rem;max-width:520px;margin:0 auto 2rem;line-height:1.7}
+.btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.5rem;
+     border-radius:8px;font-weight:600;font-size:.85rem;text-decoration:none;transition:all .18s}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:#047857;transform:translateY(-1px)}
+.btn-a{background:rgba(52,211,153,.12);color:var(--a);border:1px solid rgba(52,211,153,.3)}
+.btn-a:hover{background:rgba(52,211,153,.2);transform:translateY(-1px)}
+.btn-g{background:rgba(255,255,255,.05);color:var(--mu);border:1px solid var(--bd)}
+.btn-g:hover{color:var(--txt);background:rgba(255,255,255,.08)}
+.stats{background:var(--s1);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:1.5rem 2rem}
+.sg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;text-align:center}
+.sn{font-size:1.6rem;font-weight:700;color:var(--a);font-family:'Courier New',monospace}
+.sl{font-size:.64rem;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-top:.15rem}
+.sec{padding:3.5rem 2rem}.sw{max-width:1060px;margin:0 auto}
+.stag{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--p);margin-bottom:.4rem}
+.sec h2{font-size:1.5rem;margin-bottom:.4rem}
+.salt{color:var(--mu);font-size:.86rem;margin-bottom:2rem}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.fc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rad);padding:1.4rem;
+    transition:border-color .18s,transform .18s}
+.fc:hover{border-color:var(--p);transform:translateY(-2px)}
+.fc-icon{width:40px;height:40px;border-radius:9px;background:rgba(5,150,105,.12);
+         border:1px solid rgba(5,150,105,.2);display:flex;align-items:center;
+         justify-content:center;color:var(--a);margin-bottom:.8rem}
+.fc h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.fc p{font-size:.8rem;color:var(--mu);line-height:1.55}
+.syl-sec{background:var(--s1);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.syl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem;margin-top:1.5rem}
+.syl-item{background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:.7rem .9rem}
+.syl-item a{color:var(--p);text-decoration:none;font-weight:600;font-size:.78rem;
+            display:flex;align-items:center;gap:.3rem}
+.syl-item a:hover{color:var(--a)}
+.syl-item p{color:var(--mu);font-size:.72rem;margin-top:.2rem}
+footer{background:var(--s1);border-top:1px solid var(--bd);padding:1.3rem 2rem;
+       text-align:center;font-size:.72rem;color:var(--mu)}
+footer .fl{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:.4rem}
+footer a{color:var(--mu);text-decoration:none}footer a:hover{color:var(--a)}
 </style>
 </head>
-<body>
-<a href="https://price-intel.github.io" class="back">&#8592; Back to Price Intel</a>
-<h1>price-intel</h1>
-<p>Main repository for the Price Intel platform. Real-time competitor price monitoring, dynamic repricing, and market analytics for e-commerce brands at scale.</p>
-<a href="https://github.com/price-intel/price-intel" class="cta">View on GitHub</a>
-</body>
+<body><nav><a class="logo" href="index.html">price<span>intel</span></a><div class="nl" style="display:flex;gap:.05rem"><a href="index.html">Home</a><a href="https://github.com/price-intel" target="_blank">GitHub</a></div></nav>
+<div class="hero">
+  <div class="hero-c">
+    <div class="htag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Competitive Pricing Intelligence</div>
+    <h1>Know Every Price.<br><em>Win Every Deal.</em></h1>
+    <p class="hdesc">Real-time competitor price monitoring, market benchmarking and margin optimization for B2B operations.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="https://price-intel.github.io/pricing-engine/">Pricing Engine</a>
+      <a class="btn btn-a" href="https://github.com/price-intel" target="_blank">GitHub</a>
+    </div>
+  </div>
+</div>
+<div class="stats">
+  <div class="sg">
+    <div><div class="sn">$6.1B</div><div class="sl">Market by 2028</div></div>
+    <div><div class="sn">10K+</div><div class="sl">SKUs Monitored</div></div>
+    <div><div class="sn">50+</div><div class="sl">Data Sources</div></div>
+    <div><div class="sn">19.4%</div><div class="sl">Market CAGR</div></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sw">
+    <div class="stag">Core Features</div>
+    <h2>Pricing Intelligence Suite</h2>
+    <p class="salt">Complete competitive pricing visibility for B2B teams.</p>
+    <div class="fg">
+      <div class="fc"><div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><h3>Real-time Monitoring</h3><p>Track 10,000+ SKUs across all competitors with sub-hour latency and automated change alerts.</p></div>
+      <div class="fc"><div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Market Benchmarking</h3><p>Position your prices against 50+ market data sources with percentile ranking and trend analysis.</p></div>
+      <div class="fc"><div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><h3>Margin Optimization</h3><p>AI recommendations for price adjustments that maximize margin while maintaining competitive position.</p></div>
+    </div>
+  </div>
+</div>
+<div class="sec syl-sec">
+  <div class="sw">
+    <div class="stag">Powered by</div>
+    <h2>Built on SYL Ecosystem</h2>
+    <p class="salt">price-intel uses the SYL toolkit by <a href="https://github.com/mustafa-soylu-full-stack-developer" style="color:var(--p)">Mustafa Soylu</a>.</p>
+    <div class="syl-grid">
+      <div class="syl-item"><a href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank">syl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><p>Core framework</p></div>
+      <div class="syl-item"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylgor" target="_blank">sylgor <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><p>Rules engine</p></div>
+      <div class="syl-item"><a href="https://github.com/mustafa-soylu-full-stack-developer/syloz" target="_blank">syloz <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><p>Analytics</p></div>
+      <div class="syl-item"><a href="https://github.com/mustafa-soylu-full-stack-developer/sylsir" target="_blank">sylsir <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><p>Data pipelines</p></div>
+    </div>
+  </div>
+</div><footer><div class="fl"><a href="index.html">Home</a><a href="https://github.com/price-intel" target="_blank">GitHub</a><a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank">SYL Ecosystem</a></div><p>price-intel · B2B Competitive Pricing Intelligence · Contact via <a href="https://github.com/price-intel/price-intel/issues" target="_blank">GitHub Issues</a></p></footer></body>
 </html>
